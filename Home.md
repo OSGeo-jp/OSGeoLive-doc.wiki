@@ -66,7 +66,8 @@ $ source py-env/bin/activate
 $ git checkout master_ja
 $ mkdir build
 $ cd build
-$ cmake -DHTML=ON -DJP=ON ..
+$ cmake -DHTML=ON -DJA=ON ..
+$ make
 # Then open "./doc/_build/html/ja/index.html"
 ```
 
