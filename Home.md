@@ -19,9 +19,6 @@ $ git checkout master
 $ git pull
 $ git pull OSGeo master
 $ git push
-$ git checkout master_ja
-$ git merge master
-$ git push
 ```
 
 ## Installation (macOS + Homebrew environment)
@@ -63,7 +60,8 @@ tx INFO: Updating /Users/(username)/.transifexrc file...
 ```bash
 $ cd /path/to/OSGeoLive-doc-jp
 $ source py-env/bin/activate
-$ git checkout master_ja
+$ git checkout transifex_ja
+# or git checkout omegat_ja
 $ mkdir build
 $ cd build
 $ cmake -DHTML=ON -DJA=ON ..
@@ -78,13 +76,13 @@ $ make
 ```bash
 $ cd /path/to/OSGeoLive-doc-jp
 $ source py-env/bin/activate
-$ git checkout master_ja
+$ git checkout master
 $ git pull
-$ git checkout ja_all_po_files
-$ git merge master_ja
+$ git checkout transifex_ja
+$ git merge master
 $ tx status
 $ tx pull -l ja -f
 $ git add locale/ja/LC_MESSAGES
-$ git commit -m "added/updated yyyy/mm/dd ja all po files"
-$ git push origin ja_all_po_files
+$ git commit -m "added/updated yyyy/mm/dd ja files"
+$ git push origin transifex_ja
 ```
