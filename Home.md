@@ -83,6 +83,6 @@ $ git merge master
 $ tx status
 $ tx pull -l ja -f
 $ git add locale/ja/LC_MESSAGES
-$ git commit -m "added/updated yyyy/mm/dd ja files"
+$ git commit -m "added/updated yyyy/mm/dd ja all po files"
 $ git push origin transifex_ja
 ```
