@@ -86,3 +86,47 @@ $ git add locale/ja/LC_MESSAGES
 $ git commit -m "added/updated yyyy/mm/dd ja all po files"
 $ git push origin transifex_ja
 ```
+
+## Update OmegaT branch
+
+`omegat` 側では、ソースに `transifex_ja` ブランチを指定していますが、
+現状、`omegat` 側で生成のtargetフォルダのpoファイルに、Transifexとの微妙な差分が生じているため、
+`omegat_ja` ブランチに一旦マージします。
+
+```bash
+$ git checkout omegat_ja
+$ git merge -Xtheirs transifex_ja
+```
+
+## Pull source from OmegaT
+
+下記の `omegat` 側のActionsより、`Pull source`ワークフローを手動実行(`Run workflow`).  
+https://github.com/OSGeo-jp/OSGeoLive-doc-omegat/actions?query=workflow%3A%22Pull+source%22
+
+## Push transifex
+
+MRをマージ後、ローカル環境で翻訳更新のあったpoファイル毎に、下記を実行。
+
+```bash
+$ git checkout omegat_ja
+$ git pull
+$ tx push -t -l ja --r osgeolive.[リソース名]
+```
+
+リソース名は以下の通り:
+- `locale/ja/LC_MESSAGES/[ファイル名].po`: `[ファイル名]`
+- `locale/ja/LC_MESSAGES/overview/[ファイル名].po`: `overview--[ファイル名]`
+- `locale/ja/LC_MESSAGES/quickstart/[ファイル名].po`: `quickstart--[ファイル名]`
+
+tx push実行中に、以下の `pywps_quickstart` のように `Skipping 'ja' translation (file: locale/ja/LC_MESSAGES/...)` と表示される場合は、訳文中にTransifexでの警告が表示されている可能性があるので、Transifexに手動でpoファイルをアップロード。
+
+```bash
+$ tx push -t -l ja -r osgeolive.quickstart--pygeoapi_quickstart
+tx INFO: Pushing resource osgeolive.quickstart--pygeoapi_quickstart
+tx WARNING: Pushing 'ja' translations (file: locale/ja/LC_MESSAGES/quickstart/pygeoapi_quickstart.po)
+tx INFO: Done.
+$ tx push -t -l ja -r osgeolive.quickstart--pywps_quickstart
+tx INFO: Pushing resource osgeolive.quickstart--pywps_quickstart
+tx INFO: Skipping 'ja' translation (file: locale/ja/LC_MESSAGES/quickstart/pywps_quickstart.po).
+tx INFO: Done.
+```
