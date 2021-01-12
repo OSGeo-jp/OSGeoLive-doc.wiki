@@ -72,30 +72,43 @@ $ make
 ## Fetch/Push latest Japanese *.po files
 
 ※OSGeoLiveアップストリーム側では、各言語のpoファイルは
-翻訳率100%のものしかコミットされないため、別途最新を取得
+翻訳率 ~~100%~~ 80%以上のものしかコミットされないため、別途最新を取得
 ```bash
 $ cd /path/to/OSGeoLive-doc-jp
 $ source py-env/bin/activate
 $ git checkout master
 $ git pull
 $ git checkout transifex_ja
-$ git merge master
+$ git pull
+$ git merge --no-commit --no-ff master
+$ git reset -- locale/ja
+$ git checkout -- locale/ja
+$ git commit
 $ tx status
 $ tx pull -l ja -f
 $ git add locale/ja/LC_MESSAGES
 $ git commit -m "added/updated yyyy/mm/dd ja all po files"
 $ git push origin transifex_ja
 ```
+locale/ja を除いたGitマージについては、下記を参照:
+- https://stackoverflow.com/questions/14369378/how-to-make-git-ignore-a-directory-while-merging/14369793#14369793
 
 ## Update OmegaT branch
 
 `omegat` 側では、ソースに `transifex_ja` ブランチを指定していますが、
-現状、`omegat` 側で生成のtargetフォルダのpoファイルに、Transifexとの微妙な差分が生じているため、
-`omegat_ja` ブランチに一旦マージします。
+~~現状、`omegat` 側で生成のtargetフォルダのpoファイルに、Transifexとの微妙な差分が生じているため、~~
+~~`omegat_ja` ブランチに一旦マージします。~~
+`pull-transifex` ワークフロー内で双方にフォーマットをかけることで差分を分かりやすくしているため、
+`omegat_ja` ブランチは `master` ブランチのマージを行うにとどめます。
 
 ```bash
 $ git checkout omegat_ja
-$ git merge -Xtheirs transifex_ja
+$ git pull
+$ git merge --no-commit --no-ff master
+$ git reset -- locale/ja
+$ git checkout -- locale/ja
+$ git commit
+$ git push
 ```
 
 ## Pull source from OmegaT
