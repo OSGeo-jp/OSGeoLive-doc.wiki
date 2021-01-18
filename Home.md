@@ -123,7 +123,7 @@ MRをマージ後、ローカル環境で翻訳更新のあったpoファイル�
 ```bash
 $ git checkout omegat_ja
 $ git pull
-$ tx push -t -l ja --r osgeolive.[リソース名]
+$ tx push -t -l ja -r osgeolive.[リソース名]
 ```
 
 リソース名は以下の通り:
