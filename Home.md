@@ -27,8 +27,15 @@ Homebrew & CPAN packages:
 ```bash
 $ brew install cmake
 $ brew install python3
-$ brew install perl
-$ brew install cpanminus
+$ brew install plenv
+$ vi ~/.zshrc
+# 以下の行を追加
+# if which plenv > /dev/null; then eval "$(plenv init - zsh)"; fi
+$ source ~/.zshrc
+$ plenv install -l | more
+$ plenv install 5.34.1
+$ plenv global 5.34.1
+$ plenv install-cpanm
 $ cpanm Text::SimpleTable::AutoWidth
 ```
 
