@@ -25,6 +25,7 @@ $ git push
 
 Homebrew & CPAN packages:
 ```bash
+$ brew install cmake
 $ brew install python3
 $ brew install perl
 $ brew install cpanminus
