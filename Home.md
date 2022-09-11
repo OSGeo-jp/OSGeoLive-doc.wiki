@@ -126,12 +126,14 @@ https://github.com/OSGeo-jp/OSGeoLive-doc-omegat/actions?query=workflow%3A%22Pul
 
 ## Push transifex
 
-MRをマージ後、ローカル環境で翻訳更新のあったpoファイル毎に、下記を実行。
+MRをマージ後、ローカル環境で翻訳更新のあったpoファイルを一括で毎に下記を実行、もしくは一括更新。
 
 ```bash
 $ git checkout omegat_ja
 $ git pull
 $ tx push -t -l ja -r osgeolive.[リソース名]
+# 一括更新の場合 (Transifex側で更新分のみ反映してくれる)
+$ tx push -t -l ja
 ```
 
 リソース名は以下の通り:
